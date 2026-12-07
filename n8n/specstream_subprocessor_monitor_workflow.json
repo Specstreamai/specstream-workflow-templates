@@ -1,0 +1,228 @@
+{
+  "name": "Subprocessor Monitor and Buyable Lists",
+  "active": false,
+  "versionId": "1.0.0",
+  "meta": {
+    "instanceId": "specstream-n8n-subprocessor-monitor",
+    "templateCredsSetupCompleted": false,
+    "documentationUrl": "https://specstream.ai/docs",
+    "x402DiscoveryUrl": "https://specstream.ai/.well-known/x402.json"
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "nodes": [
+    {
+      "id": "trigger-daily",
+      "name": "Daily Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "set-vendors",
+      "name": "Set Target Vendors",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "vendor-domain",
+              "name": "domain",
+              "value": "stripe.com",
+              "type": "string"
+            },
+            {
+              "id": "list-prompt",
+              "name": "list_request",
+              "value": "B2B SaaS companies publishing SOC 2 trust centers in the United States",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fetch-subprocessors",
+      "name": "Fetch Vendor Subprocessors",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        -100
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.specstream.ai/v1/data/dora/subprocessors",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "domain",
+              "value": "={{ $json.domain }}"
+            },
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SPECSTREAM_API_KEY }}"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "=n8n-subproc-{{ $json.domain }}-{{ $now.format('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fetch-x402-catalog",
+      "name": "Discover x402 Endpoints",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        120
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://specstream.ai/.well-known/x402.json",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "normalize-rows",
+      "name": "Normalize Subprocessor Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        740,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "const payload = $input.first().json;\nconst rows = (payload.data && payload.data.b_05_01) || payload.subprocessors || [];\nreturn rows.map((row) => ({ json: { domain: payload.domain || 'unknown', subprocessor: row } }));"
+      }
+    },
+    {
+      "id": "request-buyable-list",
+      "name": "Preview Buyable List Quote",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        120
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.specstream.ai/v1/agent/lists",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Target Vendors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Target Vendors": {
+      "main": [
+        [
+          {
+            "node": "Fetch Vendor Subprocessors",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Discover x402 Endpoints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Vendor Subprocessors": {
+      "main": [
+        [
+          {
+            "node": "Normalize Subprocessor Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discover x402 Endpoints": {
+      "main": [
+        [
+          {
+            "node": "Preview Buyable List Quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

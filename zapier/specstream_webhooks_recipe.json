@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "platform": "zapier",
+  "name": "Webhooks and Structured Data Recipe",
+  "provider": "SpecStream",
+  "description": "Zapier Webhooks recipe calling SpecStream Web Search, Subprocessor Lookup, and Agent Lists endpoints.",
+  "documentation_url": "https://specstream.ai/docs",
+  "catalog_url": "https://specstream.ai/data",
+  "x402_discovery_url": "https://specstream.ai/.well-known/x402.json",
+  "trigger": {
+    "app": "Webhooks by Zapier",
+    "event": "catch_hook",
+    "expected_payload": {
+      "domain": "stripe.com",
+      "query": "Stripe EU DORA compliance and trust center",
+      "list_request": "US venture capital funds investing in developer tools"
+    }
+  },
+  "steps": [
+    {
+      "step": 1,
+      "app": "Webhooks by Zapier",
+      "event": "custom_request",
+      "label": "Run Web Search",
+      "method": "POST",
+      "url": "https://api.specstream.ai/v1/web-search",
+      "headers": {
+        "Authorization": "Bearer {{SPECSTREAM_API_KEY}}",
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "data": {
+        "q": "{{trigger.query}}",
+        "speed": "fast",
+        "num": 5,
+        "passages": true
+      },
+      "output_fields": [
+        "data.answer.value",
+        "data.answer.page",
+        "data.sources[0].url",
+        "data.sources[0].title",
+        "data.sources[0].snippet",
+        "data.price_usd"
+      ]
+    },
+    {
+      "step": 2,
+      "app": "Webhooks by Zapier",
+      "event": "get",
+      "label": "Fetch Subprocessors",
+      "method": "GET",
+      "url": "https://api.specstream.ai/v1/data/dora/subprocessors",
+      "query_params": {
+        "domain": "{{trigger.domain}}",
+        "format": "json"
+      },
+      "headers": {
+        "Authorization": "Bearer {{SPECSTREAM_API_KEY}}",
+        "Accept": "application/json"
+      },
+      "output_fields": [
+        "data.domain",
+        "data.subprocessor_count",
+        "data.b_05_01",
+        "data.b_05_02"
+      ]
+    },
+    {
+      "step": 3,
+      "app": "Webhooks by Zapier",
+      "event": "post",
+      "label": "Request Structured List",
+      "method": "POST",
+      "url": "https://api.specstream.ai/v1/agent/lists",
+      "headers": {
+        "Authorization": "Bearer {{SPECSTREAM_API_KEY}}",
+        "Content-Type": "application/json"
+      },
+      "data": {
+        "request": "{{trigger.list_request}}",
+        "count": 25
+      },
+      "output_fields": [
+        "purchase_id",
+        "status_url",
+        "max_price_usd"
+      ]
+    }
+  ]
+}

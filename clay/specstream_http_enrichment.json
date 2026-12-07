@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "platform": "clay",
+  "name": "Web Search, Subprocessor Lookup, and Buyable Lists",
+  "provider": "SpecStream",
+  "description": "Clay HTTP API enrichment recipes for live web search, EU DORA subprocessor lookups, and structured list requests.",
+  "documentation_url": "https://specstream.ai/docs",
+  "catalog_url": "https://specstream.ai/data",
+  "x402_discovery_url": "https://specstream.ai/.well-known/x402.json",
+  "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "value_template": "Bearer {{SPECSTREAM_API_KEY}}",
+    "signup_url": "https://specstream.ai/pricing"
+  },
+  "enrichments": [
+    {
+      "id": "web_search_fast",
+      "label": "Web Search Enrichment",
+      "method": "GET",
+      "url": "https://api.specstream.ai/v1/web-search",
+      "query_params": {
+        "q": "{{company_name}} {{signal_topic}}",
+        "speed": "fast",
+        "num": "5",
+        "passages": "true"
+      },
+      "headers": {
+        "Authorization": "Bearer {{SPECSTREAM_API_KEY}}",
+        "Accept": "application/json"
+      },
+      "output_mapping": {
+        "answer_value": "$.data.answer.value",
+        "answer_page": "$.data.answer.page",
+        "top_source_url": "$.data.sources[0].url",
+        "top_source_title": "$.data.sources[0].title",
+        "top_source_snippet": "$.data.sources[0].snippet",
+        "read_at": "$.data.sources[0].read_at",
+        "price_usd": "$.data.price_usd"
+      }
+    },
+    {
+      "id": "subprocessor_lookup",
+      "label": "Subprocessor and DORA Lookup",
+      "method": "GET",
+      "url": "https://api.specstream.ai/v1/data/dora/subprocessors",
+      "query_params": {
+        "domain": "{{company_domain}}",
+        "format": "json"
+      },
+      "headers": {
+        "Authorization": "Bearer {{SPECSTREAM_API_KEY}}",
+        "Accept": "application/json",
+        "Idempotency-Key": "clay-subproc-{{row_id}}-{{company_domain}}"
+      },
+      "output_mapping": {
+        "vendor_domain": "$.data.domain",
+        "subprocessor_count": "$.data.subprocessor_count",
+        "subprocessors": "$.data.b_05_01",
+        "supply_chain_rows": "$.data.b_05_02",
+        "source_url": "$.data.source_url"
+      }
+    },
+    {
+      "id": "buyable_list_request",
+      "label": "Buyable List Request",
+      "method": "POST",
+      "url": "https://api.specstream.ai/v1/agent/lists",
+      "headers": {
+        "Authorization": "Bearer {{SPECSTREAM_API_KEY}}",
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "request": "{{dataset_prompt}}",
+        "count": 25
+      },
+      "output_mapping": {
+        "purchase_id": "$.purchase_id",
+        "status_url": "$.status_url",
+        "estimated_max_usd": "$.max_price_usd"
+      }
+    }
+  ]
+}
