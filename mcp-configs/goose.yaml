@@ -1,0 +1,10 @@
+extensions:
+  specstream:
+    name: SpecStream
+    type: streamable_http
+    uri: https://api.specstream.ai/mcp
+    enabled: true
+    timeout: 300
+    headers:
+      Authorization: "Bearer YOUR_SPECSTREAM_API_KEY"
+    description: "SpecStream live web search, structured dataset extraction, and EU DORA subprocessor intelligence."
