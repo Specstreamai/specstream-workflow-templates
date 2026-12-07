@@ -4,9 +4,9 @@
 
 The live web data engine. One platform to build, search, extract, enrich, map, and monitor data across the entire web.
 
-Production workflow, data warehouse, and AI agent connectors for 29 platforms: Clay, n8n, Make, Zapier, Google Sheets, Microsoft Excel Power Query, Airtable, HubSpot, Salesforce, Retool, BigQuery, Supabase, Raycast, Polars, Pandas, dbt, Snowflake, Databricks, DuckDB SQL, Looker Studio, Power BI, LangGraph, CrewAI, AutoGen, LlamaIndex, Vercel AI SDK, Mastra, PydanticAI, and Dify. Every template connects directly to SpecStream live web search, EU DORA subprocessor lookups, and structured list endpoints.
+Production workflow, data warehouse, cloud data ops, serverless, and AI agent connectors for 37 platforms: Clay, n8n, Make, Zapier, Google Sheets, Microsoft Excel Power Query, Airtable, HubSpot, Salesforce, Retool, BigQuery, Supabase, Raycast, Polars, Pandas, dbt, Snowflake, Databricks, DuckDB SQL, Looker Studio, Power BI, LangGraph, CrewAI, AutoGen, LlamaIndex, Vercel AI SDK, Mastra, PydanticAI, Dify, Prefect, Dagster, Apache Airflow, Temporal, AWS Lambda, Cloudflare Workers, Pipedream, and Activepieces. Every template connects directly to SpecStream live web search, EU DORA subprocessor lookups, and structured list endpoints.
 
-## Included templates (29 connectors)
+## Included templates (37 connectors)
 
 * **Clay**: `clay/specstream_http_enrichment.json` ([Clay README](clay/README.md))
 * **n8n**: `n8n/specstream_subprocessor_monitor_workflow.json` ([n8n README](n8n/README.md))
@@ -37,6 +37,14 @@ Production workflow, data warehouse, and AI agent connectors for 29 platforms: C
 * **Mastra**: `mastra/specstream_mastra_tool.ts` ([Mastra README](mastra/README.md))
 * **PydanticAI**: `pydantic-ai/specstream_pydantic_ai_tool.py` ([PydanticAI README](pydantic-ai/README.md))
 * **Dify**: `dify/specstream_dify_openapi.yaml` ([Dify README](dify/README.md))
+* **Prefect**: `prefect/specstream_prefect_flow.py` ([Prefect README](prefect/README.md))
+* **Dagster**: `dagster/specstream_dagster_asset.py` ([Dagster README](dagster/README.md))
+* **Apache Airflow**: `airflow/specstream_airflow_operator.py` ([Apache Airflow README](airflow/README.md))
+* **Temporal**: `temporal/specstream_temporal_activity.ts` ([Temporal README](temporal/README.md))
+* **AWS Lambda**: `aws-lambda/specstream_lambda_handler.py` ([AWS Lambda README](aws-lambda/README.md))
+* **Cloudflare Workers**: `cloudflare-workers/specstream_worker.ts` ([Cloudflare Workers README](cloudflare-workers/README.md))
+* **Pipedream**: `pipedream/specstream_pipedream_action.mjs` ([Pipedream README](pipedream/README.md))
+* **Activepieces**: `activepieces/specstream_activepieces_action.ts` ([Activepieces README](activepieces/README.md))
 
 ## Quick start
 
