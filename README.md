@@ -4,9 +4,9 @@
 
 The live web data engine. One platform to build, search, extract, enrich, map, and monitor data across the entire web.
 
-Production workflow, data warehouse, cloud data ops, serverless, and AI agent connectors for 37 platforms: Clay, n8n, Make, Zapier, Google Sheets, Microsoft Excel Power Query, Airtable, HubSpot, Salesforce, Retool, BigQuery, Supabase, Raycast, Polars, Pandas, dbt, Snowflake, Databricks, DuckDB SQL, Looker Studio, Power BI, LangGraph, CrewAI, AutoGen, LlamaIndex, Vercel AI SDK, Mastra, PydanticAI, Dify, Prefect, Dagster, Apache Airflow, Temporal, AWS Lambda, Cloudflare Workers, Pipedream, and Activepieces. Every template connects directly to SpecStream live web search, EU DORA subprocessor lookups, and structured list endpoints.
+Production workflow, data warehouse, cloud data ops, serverless, and AI agent connectors for 45 platforms: Clay, n8n, Make, Zapier, Google Sheets, Microsoft Excel Power Query, Airtable, HubSpot, Salesforce, Retool, BigQuery, Supabase, Raycast, Polars, Pandas, dbt, Snowflake, Databricks, DuckDB SQL, Looker Studio, Power BI, LangGraph, CrewAI, AutoGen, LlamaIndex, Vercel AI SDK, Mastra, PydanticAI, Dify, Prefect, Dagster, Apache Airflow, Temporal, AWS Lambda, Cloudflare Workers, Pipedream, and Activepieces. Every template connects directly to SpecStream live web search, EU DORA subprocessor lookups, and structured list endpoints.
 
-## Included templates (37 connectors)
+## Included templates (45 connectors)
 
 * **Clay**: `clay/specstream_http_enrichment.json` ([Clay README](clay/README.md))
 * **n8n**: `n8n/specstream_subprocessor_monitor_workflow.json` ([n8n README](n8n/README.md))
@@ -45,6 +45,14 @@ Production workflow, data warehouse, cloud data ops, serverless, and AI agent co
 * **Cloudflare Workers**: `cloudflare-workers/specstream_worker.ts` ([Cloudflare Workers README](cloudflare-workers/README.md))
 * **Pipedream**: `pipedream/specstream_pipedream_action.mjs` ([Pipedream README](pipedream/README.md))
 * **Activepieces**: `activepieces/specstream_activepieces_action.ts` ([Activepieces README](activepieces/README.md))
+* **OpenAI Agents SDK Ready Lists**: `openai-agents-sdk-ready-lists/specstream_openai_agents_tool.py` ([OpenAI Agents SDK Ready Lists README](openai-agents-sdk-ready-lists/README.md))
+* **Claude Agent SDK MCP Lists**: `claude-agent-sdk-mcp-lists/specstream_claude_agent_tool.py` ([Claude Agent SDK MCP Lists README](claude-agent-sdk-mcp-lists/README.md))
+* **Google ADK Dataset Tool**: `google-adk-dataset-tool/specstream_google_adk_tool.py` ([Google ADK Dataset Tool README](google-adk-dataset-tool/README.md))
+* **LangGraph Ready Lists Node**: `langgraph-ready-lists-node/specstream_langgraph_ready_lists.py` ([LangGraph Ready Lists Node README](langgraph-ready-lists-node/README.md))
+* **CrewAI Ready Lists Tool**: `crewai-ready-lists-tool/specstream_crewai_ready_lists.py` ([CrewAI Ready Lists Tool README](crewai-ready-lists-tool/README.md))
+* **PydanticAI Ready Lists**: `pydantic-ai-ready-lists/specstream_pydantic_ai_ready_lists.py` ([PydanticAI Ready Lists README](pydantic-ai-ready-lists/README.md))
+* **Vercel AI SDK Ready Lists**: `vercel-ai-sdk-ready-lists/specstream_vercel_ready_lists.ts` ([Vercel AI SDK Ready Lists README](vercel-ai-sdk-ready-lists/README.md))
+* **LlamaIndex Ready Lists Tool**: `llamaindex-ready-lists-tool/specstream_llamaindex_ready_lists.py` ([LlamaIndex Ready Lists Tool README](llamaindex-ready-lists-tool/README.md))
 
 ## Quick start
 
