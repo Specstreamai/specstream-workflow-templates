@@ -62,9 +62,10 @@ def test_all_wave6_readmes_have_zero_dashes_and_live_endpoints() -> None:
             assert ch not in cleaned, f"Forbidden dash {ch!r} in {slug}/README.md"
 
 
-def test_root_readme_lists_45_connectors() -> None:
+def test_root_readme_lists_50_connectors() -> None:
     root = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert "## Included templates (45 connectors)" in root
+    assert "## Included templates (50 connectors)" in root
+    assert "107,380,702+" in root
     for slug in ALL_WAVE6:
         assert slug in root
 
@@ -100,3 +101,32 @@ def test_vercel_ts_connector_exports_and_endpoints() -> None:
     assert "find_ready_list" in ts
     assert "export async function searchReadyLists" in ts
     assert "export async function mcpFindReadyList" in ts
+
+
+WAVE194_CONNECTORS = [
+    ("n8n-ready-lists-workflow", "specstream_n8n_ready_lists_workflow.json"),
+    ("zapier-ready-lists-webhook", "specstream_zapier_ready_lists.js"),
+    ("make-ready-lists-scenario", "specstream_make_ready_lists_blueprint.json"),
+    ("duckdb-ready-lists-sql", "specstream_duckdb_ready_lists.sql"),
+    ("google-sheets-ready-lists-script", "specstream_sheets_ready_lists.gs"),
+]
+
+
+def test_wave194_five_connectors_exist_valid_and_zero_dashes() -> None:
+    root = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    for slug, fname in WAVE194_CONNECTORS:
+        assert slug in root
+        src = (REPO_ROOT / slug / fname).read_text(encoding="utf-8")
+        assert "https://specstream.ai/v1/data/lists/search" in src
+        if fname.endswith(".json"):
+            parsed = json.loads(src)
+            assert isinstance(parsed, dict)
+        md = (REPO_ROOT / slug / "README.md").read_text(encoding="utf-8")
+        assert "107,380,702+" in md
+        assert "find_ready_list" in md
+        cleaned = re.sub(r"```[\s\S]*?```", " ", md)
+        cleaned = re.sub(r"`[^`]+`", " ", cleaned)
+        cleaned = re.sub(r"\]\([^)]+\)", "]", cleaned)
+        cleaned = re.sub(r"https?://\S+", " ", cleaned)
+        for ch in ("-", "\u2013", "\u2014"):
+            assert ch not in cleaned, f"Forbidden dash {ch!r} in {slug}/README.md"
