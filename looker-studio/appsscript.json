@@ -1,0 +1,26 @@
+{
+  "timeZone": "Etc/UTC",
+  "runtimeVersion": "V8",
+  "exceptionLogging": "NONE",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/script.external_request"
+  ],
+  "urlFetchWhitelist": [
+    "https://api.specstream.ai/"
+  ],
+  "dataStudio": {
+    "name": "SpecStream",
+    "logoUrl": "https://specstream.ai/world/marks/shadow-mark-lit-light.png",
+    "company": "SpecStream",
+    "companyUrl": "https://specstream.ai",
+    "addonUrl": "https://specstream.ai/docs/integrations/looker-studio",
+    "supportUrl": "https://specstream.ai/talk-to-a-human",
+    "description": "Live web data in your reports. Pick one of your SpecStream lists (companies, local businesses, job posts, tenders, grants, filings and more) and chart it in tables, charts and maps.",
+    "shortDescription": "Your SpecStream lists of live web data in Looker Studio.",
+    "authType": ["KEY"],
+    "feeType": ["FREE_TRIAL"],
+    "privacyPolicyUrl": "https://specstream.ai/privacy",
+    "termsOfServiceUrl": "https://specstream.ai/terms",
+    "sources": []
+  }
+}

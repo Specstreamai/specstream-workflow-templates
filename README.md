@@ -4,9 +4,9 @@
 
 The live web data engine. One platform to build, search, extract, enrich, map, and monitor data across the entire web.
 
-Production workflow templates for 13 enterprise platforms: Clay, n8n, Make, Zapier, Google Sheets, Microsoft Excel Power Query, Airtable, HubSpot, Salesforce, Retool, BigQuery, Supabase, and Raycast. Every template connects directly to SpecStream live web search, EU DORA subprocessor lookups, and structured list endpoints.
+Production workflow and data warehouse connectors for 21 platforms: Clay, n8n, Make, Zapier, Google Sheets, Microsoft Excel Power Query, Airtable, HubSpot, Salesforce, Retool, BigQuery, Supabase, Raycast, Polars, Pandas, dbt, Snowflake, Databricks, DuckDB SQL, Looker Studio, and Power BI. Every template connects directly to SpecStream live web search, EU DORA subprocessor lookups, and structured list endpoints.
 
-## Included templates
+## Included templates (21 connectors)
 
 * **Clay**: `clay/specstream_http_enrichment.json` ([Clay README](clay/README.md))
 * **n8n**: `n8n/specstream_subprocessor_monitor_workflow.json` ([n8n README](n8n/README.md))
@@ -21,6 +21,14 @@ Production workflow templates for 13 enterprise platforms: Clay, n8n, Make, Zapi
 * **BigQuery**: `bigquery/specstream_remote_function.sql` ([BigQuery README](bigquery/README.md))
 * **Supabase**: `supabase/specstream_edge_function.ts` ([Supabase README](supabase/README.md))
 * **Raycast**: `raycast/specstream_search.sh` ([Raycast README](raycast/README.md))
+* **Polars**: `polars/specstream_polars_loader.py` ([Polars README](polars/README.md))
+* **Pandas**: `pandas/specstream_pandas_loader.py` ([Pandas README](pandas/README.md))
+* **dbt**: `dbt/specstream_source_macro.sql` ([dbt README](dbt/README.md))
+* **Snowflake**: `snowflake/specstream_external_function.sql` ([Snowflake README](snowflake/README.md))
+* **Databricks**: `databricks/specstream_spark_udf.py` ([Databricks README](databricks/README.md))
+* **DuckDB SQL**: `duckdb-sql/specstream_httpfs_queries.sql` ([DuckDB SQL README](duckdb-sql/README.md))
+* **Looker Studio**: `looker-studio/specstream_community_connector.gs` ([Looker Studio README](looker-studio/README.md))
+* **Power BI**: `power-bi/specstream_power_query.pq` ([Power BI README](power-bi/README.md))
 
 ## Quick start
 
@@ -34,4 +42,4 @@ Production workflow templates for 13 enterprise platforms: Clay, n8n, Make, Zapi
 * Pricing and API keys: [https://specstream.ai/pricing](https://specstream.ai/pricing)
 * Full API documentation: [https://specstream.ai/docs](https://specstream.ai/docs)
 * Machine payment x402 discovery: [https://specstream.ai/.well-known/x402.json](https://specstream.ai/.well-known/x402.json)
-* IDE MCP configurations: [https://github.com/Specstreamai/specstream-mcp-configs](https://github.com/Specstreamai/specstream-mcp-configs)
+* IDE MCP configurations: `mcp-configs/` ([MCP Configs README](mcp-configs/README.md))
