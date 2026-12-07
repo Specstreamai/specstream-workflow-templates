@@ -1,0 +1,113 @@
+openapi: 3.1.0
+info:
+  title: SpecStream Live Web Data Engine
+  version: 1.0.0
+  description: >
+    Live web search, EU DORA subprocessor registers, and autonomous buyable dataset
+    orders for Dify agents and workflows. Pricing at https://specstream.ai/pricing
+    and x402 discovery at https://specstream.ai/.well-known/x402.json.
+servers:
+  - url: https://api.specstream.ai
+    description: SpecStream Production API
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: SpecStream API key (ss_live_...) from https://specstream.ai/pricing
+security:
+  - BearerAuth: []
+paths:
+  /v1/web-search:
+    get:
+      operationId: specstreamWebSearch
+      summary: Search the live web with verified source URLs
+      description: Returns ranked live web results ($1 per 1,000 calls on speed=fast).
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Plain text search query
+        - name: speed
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [fast, standard]
+            default: fast
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 25
+      responses:
+        "200":
+          description: Ranked search results with source URLs
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/data/dora/subprocessors:
+    get:
+      operationId: specstreamDoraSubprocessors
+      summary: Query EU DORA vendor subprocessor disclosures
+      description: Returns published SaaS subprocessor rows and EU DORA register fields.
+      parameters:
+        - name: vendor
+          in: query
+          required: true
+          schema:
+            type: string
+          description: SaaS vendor name
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 100
+      responses:
+        "200":
+          description: Structured vendor subprocessor rows
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/agent/lists:
+    post:
+      operationId: specstreamOrderDataset
+      summary: Order a structured dataset via API key or x402 payment
+      description: Creates a structured CSV or JSON dataset job. Supports x402 discovery at https://specstream.ai/.well-known/x402.json.
+      parameters:
+        - name: PAYMENT-SIGNATURE
+          in: header
+          required: false
+          schema:
+            type: string
+          description: Optional x402 payment signature header
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties:
+                prompt:
+                  type: string
+                  description: Plain words description of the dataset to build
+                format:
+                  type: string
+                  enum: [csv, json]
+                  default: csv
+      responses:
+        "200":
+          description: Dataset order confirmation and download reference
+          content:
+            application/json:
+              schema:
+                type: object

@@ -4,9 +4,9 @@
 
 The live web data engine. One platform to build, search, extract, enrich, map, and monitor data across the entire web.
 
-Production workflow and data warehouse connectors for 21 platforms: Clay, n8n, Make, Zapier, Google Sheets, Microsoft Excel Power Query, Airtable, HubSpot, Salesforce, Retool, BigQuery, Supabase, Raycast, Polars, Pandas, dbt, Snowflake, Databricks, DuckDB SQL, Looker Studio, and Power BI. Every template connects directly to SpecStream live web search, EU DORA subprocessor lookups, and structured list endpoints.
+Production workflow, data warehouse, and AI agent connectors for 29 platforms: Clay, n8n, Make, Zapier, Google Sheets, Microsoft Excel Power Query, Airtable, HubSpot, Salesforce, Retool, BigQuery, Supabase, Raycast, Polars, Pandas, dbt, Snowflake, Databricks, DuckDB SQL, Looker Studio, Power BI, LangGraph, CrewAI, AutoGen, LlamaIndex, Vercel AI SDK, Mastra, PydanticAI, and Dify. Every template connects directly to SpecStream live web search, EU DORA subprocessor lookups, and structured list endpoints.
 
-## Included templates (21 connectors)
+## Included templates (29 connectors)
 
 * **Clay**: `clay/specstream_http_enrichment.json` ([Clay README](clay/README.md))
 * **n8n**: `n8n/specstream_subprocessor_monitor_workflow.json` ([n8n README](n8n/README.md))
@@ -29,6 +29,14 @@ Production workflow and data warehouse connectors for 21 platforms: Clay, n8n, M
 * **DuckDB SQL**: `duckdb-sql/specstream_httpfs_queries.sql` ([DuckDB SQL README](duckdb-sql/README.md))
 * **Looker Studio**: `looker-studio/specstream_community_connector.gs` ([Looker Studio README](looker-studio/README.md))
 * **Power BI**: `power-bi/specstream_power_query.pq` ([Power BI README](power-bi/README.md))
+* **LangGraph**: `langgraph/specstream_langgraph_tool.py` ([LangGraph README](langgraph/README.md))
+* **CrewAI**: `crewai/specstream_crewai_tool.py` ([CrewAI README](crewai/README.md))
+* **AutoGen**: `autogen/specstream_autogen_tool.py` ([AutoGen README](autogen/README.md))
+* **LlamaIndex**: `llamaindex/specstream_llamaindex_tool.py` ([LlamaIndex README](llamaindex/README.md))
+* **Vercel AI SDK**: `vercel-ai-sdk/specstream_vercel_tool.ts` ([Vercel AI SDK README](vercel-ai-sdk/README.md))
+* **Mastra**: `mastra/specstream_mastra_tool.ts` ([Mastra README](mastra/README.md))
+* **PydanticAI**: `pydantic-ai/specstream_pydantic_ai_tool.py` ([PydanticAI README](pydantic-ai/README.md))
+* **Dify**: `dify/specstream_dify_openapi.yaml` ([Dify README](dify/README.md))
 
 ## Quick start
 
