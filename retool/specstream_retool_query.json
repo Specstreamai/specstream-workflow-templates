@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "platform": "retool",
+  "name": "SpecStream Live Web Data Resource and Query Templates",
+  "description": "Retool REST API resource configuration and ready to import query templates for SpecStream live web search, EU DORA subprocessor lookups, and buyable dataset requests.",
+  "x402_discovery_url": "https://specstream.ai/.well-known/x402.json",
+  "resource": {
+    "type": "restapi",
+    "displayName": "SpecStream API",
+    "baseURL": "https://api.specstream.ai",
+    "authentication": "bearer_token",
+    "headers": [
+      {
+        "key": "Accept",
+        "value": "application/json"
+      }
+    ],
+    "openapi_spec_url": "https://specstream.ai/retool/specstream-openapi.json",
+    "mcp_server_url": "https://api.specstream.ai/mcp"
+  },
+  "queries": [
+    {
+      "name": "specstreamWebSearch",
+      "method": "GET",
+      "url": "https://api.specstream.ai/v1/web-search",
+      "urlParams": [
+        {
+          "key": "q",
+          "value": "{{ searchInput.value }}"
+        },
+        {
+          "key": "speed",
+          "value": "fast"
+        },
+        {
+          "key": "limit",
+          "value": "10"
+        }
+      ],
+      "transformer": "return data.results || [];"
+    },
+    {
+      "name": "specstreamDoraSubprocessors",
+      "method": "GET",
+      "url": "https://api.specstream.ai/v1/data/dora/subprocessors",
+      "urlParams": [
+        {
+          "key": "vendor",
+          "value": "{{ vendorInput.value }}"
+        },
+        {
+          "key": "limit",
+          "value": "50"
+        }
+      ],
+      "transformer": "return data.rows || data.data || [];"
+    },
+    {
+      "name": "specstreamOrderBuyableList",
+      "method": "POST",
+      "url": "https://api.specstream.ai/v1/agent/lists",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "prompt": "{{ listPromptInput.value }}",
+        "limit": 100
+      }
+    }
+  ]
+}
